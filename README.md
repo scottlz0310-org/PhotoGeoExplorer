@@ -116,9 +116,10 @@ dotnet format --verify-no-changes PhotoGeoExplorer.sln
 dotnet build PhotoGeoExplorer.sln -c Release -p:Platform=x64 -p:TreatWarningsAsErrors=true -p:AnalysisLevel=latest
 ```
 
-任意のフック:
+任意のフック（lefthook の版は `mise.toml`。`mise install` は PATH に入れないため、`mise activate` で有効化するか、コマンドに `mise exec --` を付ける）:
 
 ```powershell
+mise install
 lefthook install
 ```
 
