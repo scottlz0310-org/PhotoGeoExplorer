@@ -67,11 +67,6 @@ $RECYCLE.BIN/
 .Trashes
 ._*
 .env
-.env.*.local
-.env.development.local
-.env.local
-.env.production.local
-.env.test.local
 .git-credential-cache/**
 .git-credential-store/**
 .git-credentials
@@ -125,3 +120,7 @@ scripts/certs/
 
 scripts/wack_reports/
 scripts/wack_work/
+
+# 環境変数（テンプレートだけ追跡する）
+.env.*
+!.env.example
