@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `.gitattributes` を追加し、改行を LF に固定した（Windows でも作業ツリーを LF でチェックアウトする）。`.editorconfig` に `end_of_line = lf` を指定し、`dotnet format` も LF を期待するようにした。Microsoft Store の提出用 CSV（`PhotoGeoExplorer/Assets/propose/listingData-*.csv`）は、Partner Center の要件のため CRLF でチェックアウトする。
+
 ### Changed
 
 - `.gitignore` に `.env.*`（`.env.example` は除く）を追加し、`.env.production` などの環境変数ファイルを誤ってコミットしないようにした個別に並べていた `.env.*` の行（5 行）は、これに統合した。
