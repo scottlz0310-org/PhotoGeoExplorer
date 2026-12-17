@@ -22,10 +22,10 @@ jobs:
       SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
 
@@ -35,7 +35,7 @@ jobs:
       # （フォワードスラッシュ）が公式に推奨される表記（`~\...` は tilde 展開の実装依存を招く）。
       - name: Restore NuGet cache
         id: nuget-cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'global.json') }}
@@ -52,7 +52,7 @@ jobs:
       # 保存は suite 1 のみに限定する（cache-hit 時は内容が変わらないため保存自体スキップ）。
       - name: Save NuGet cache
         if: matrix.suite == 1 && steps.nuget-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.nuget/packages
           key: ${{ steps.nuget-cache.outputs.cache-primary-key }}
@@ -204,7 +204,7 @@ jobs:
 
       - name: Upload E2E artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-artifacts-${{ github.run_id }}-${{ github.run_attempt }}-suite${{ matrix.suite }}
           path: E2EArtifacts/
